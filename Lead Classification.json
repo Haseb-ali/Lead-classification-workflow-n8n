@@ -1,0 +1,1011 @@
+{
+  "name": "Lead Classification",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7945d593-1557-4ab9-b4d8-2b154a891906",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "3af50116-7b41-41e4-9eec-5357cfeae047",
+              "name": "email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "b0af65e8-2007-4cba-87a3-4b1a13f7dc71",
+              "name": "message",
+              "value": "={{ $json.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -80,
+        -240
+      ],
+      "id": "7a2aa7f5-180c-4f3a-b42c-e5a1aed398e9",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "99ab4d8d-ae9f-4ce7-8cca-72c7d335760a",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "f8fe60fe-3276-458d-86ed-c117e8c63015",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": ".com",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              }
+            },
+            {
+              "id": "c3a5b30e-fa85-43d1-8e4c-3756cad0b637",
+              "leftValue": "message",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        144,
+        -240
+      ],
+      "id": "b7cb387c-d963-4d89-9720-351e0640ca2c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6675f13b-104b-48c2-8f51-22a824c11e3d",
+              "name": "email",
+              "value": "valid",
+              "type": "string"
+            },
+            {
+              "id": "0ec484a1-2c16-471a-8024-f7870364df81",
+              "name": "message",
+              "value": "={{ $json.message }}",
+              "type": "string"
+            },
+            {
+              "id": "0b0f1139-ce3a-48c1-b54f-64262d48be80",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        368,
+        -336
+      ],
+      "id": "0da203a8-dc0b-4007-ba8a-c4fda31d0fa7",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6675f13b-104b-48c2-8f51-22a824c11e3d",
+              "name": "email",
+              "value": "Invalid",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        368,
+        -80
+      ],
+      "id": "e43fce02-a232-483a-bf9a-602749a3d287",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "formTitle": "Leading generation form",
+        "formDescription": "This is lead generation form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "name"
+            },
+            {
+              "fieldLabel": "email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "message",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -64,
+        -496
+      ],
+      "id": "79a5007f-c991-4673-8362-654f21531ecb",
+      "name": "On form submission",
+      "webhookId": "1a64ee54-768c-489b-82ab-8b0c423f3548"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OErhRbsYr87AHjHcfBbmQIFUguwc3XXLX3eHyhehCX0",
+          "mode": "list",
+          "cachedResultName": "leading generation test",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OErhRbsYr87AHjHcfBbmQIFUguwc3XXLX3eHyhehCX0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OErhRbsYr87AHjHcfBbmQIFUguwc3XXLX3eHyhehCX0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $('If').item.json.name }}",
+            "email": "={{ $('If').item.json.email }}",
+            "message": "={{ $json.message }}",
+            "priority": "hot"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1168,
+        -464
+      ],
+      "id": "b720372f-b8bc-4cff-bbea-faecebfdfa6c",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "COTHaK8Kg2pb6qyf",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "Welcome to test app",
+        "message": "=<div style=\"background:#f4f6fb;padding:30px 10px;font-family:Arial,sans-serif;\">   <div style=\"max-width:520px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);\">     <div style=\"background:#4f46e5;padding:28px;text-align:center;\">       <h1 style=\"color:#ffffff;margin:0;font-size:24px;\">Welcome to OK Test App 🎉</h1>     </div>     <div style=\"padding:28px;color:#333333;font-size:15px;line-height:1.6;\">       <p style=\"margin-top:0;\">Hi <b>{{ $json.name }}</b>,</p>       <p>Thanks for signing up! We're really happy to have you with us.</p>       <p>Our team will get in touch with you soon. Until then, feel free to reply to this email if you have any questions.</p>       <div style=\"text-align:center;margin:28px 0;\">         <a href=\"https://example.com\" style=\"background:#4f46e5;color:#ffffff;text-decoration:none;padding:12px 26px;border-radius:8px;font-weight:bold;display:inline-block;\">Visit Our Website</a>       </div>       <p style=\"margin-bottom:0;\">Cheers,<br>The OK Test App Team</p>     </div>     <div style=\"background:#f9fafb;padding:16px;text-align:center;font-size:12px;color:#888888;\">       You received this email because you signed up on our form.     </div>   </div> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1392,
+        -336
+      ],
+      "id": "292020f5-3860-462c-8204-6a7fb1990a00",
+      "name": "Send a message",
+      "webhookId": "698b3937-73cc-4474-ae0d-910a97cd80e8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cZmmiEnKmm0jMXMD",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.message }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "hot",
+              "description": "The lead has a clear need: mentions a specific project, a business problem, a budget, a deadline, or asks for a call, demo, or price quote."
+            },
+            {
+              "category": "cold",
+              "description": "The lead is just exploring or asking a general question. The message is vague, very short, or has no clear need (like \"hi\", \"test\", or \"just checking\")."
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "You are a lead qualification assistant for a business that builds AI chatbots and automation solutions.\n\nRead the lead's name and message, then classify the lead into exactly one of these categories: {categories}\n\nRules:\n- \"hot\": the lead has a clear need, such as a specific project, a business problem to solve, a budget, a deadline, or a request for a call or quote.\n- \"cold\": the lead is just exploring, asks a general question, writes something vague, or the message is very short or meaningless (like \"hi\", \"test\", \"just checking\").\n- If you are unsure, choose \"cold\".\n- Judge only from the message content, not the name.\n\nDon't explain your answer. Only output the JSON, following the formatting instructions below."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        -336
+      ],
+      "id": "f33df563-3d92-4245-bbca-ef29963e4926",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        704,
+        -128
+      ],
+      "id": "1d2a1c3a-4499-4b3c-992f-4741d8667c09",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "YScw0u4ALmq4bPGR",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OErhRbsYr87AHjHcfBbmQIFUguwc3XXLX3eHyhehCX0",
+          "mode": "list",
+          "cachedResultName": "leading generation test",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OErhRbsYr87AHjHcfBbmQIFUguwc3XXLX3eHyhehCX0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OErhRbsYr87AHjHcfBbmQIFUguwc3XXLX3eHyhehCX0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $('If').item.json.name }}",
+            "email": "={{ $('If').item.json.email }}",
+            "message": "={{ $json.message }}",
+            "priority": "cold"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1152,
+        -240
+      ],
+      "id": "486d5d3e-367c-4ad4-802b-e0b2beb8d54f",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "COTHaK8Kg2pb6qyf",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "=alihussain.chaudhry90@gmail.com",
+        "subject": "New HOT lead 🔥",
+        "message": "=Name: {{ $('Append row in sheet').item.json.name }}\nEmail: {{ $('Append row in sheet').item.json.email }}\nMessage: {{ $('Append row in sheet').item.json.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1648,
+        -320
+      ],
+      "id": "32c201ce-fccb-44c0-b783-d8ae0451d449",
+      "name": "Send a message1",
+      "webhookId": "e143dd72-5141-4953-8c71-c4e993775eb2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cZmmiEnKmm0jMXMD",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "Welcome to test app",
+        "message": "=<div style=\"background:#f4f6fb;padding:30px 10px;font-family:Arial,sans-serif;\">   <div style=\"max-width:520px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);\">     <div style=\"background:#4f46e5;padding:28px;text-align:center;\">       <h1 style=\"color:#ffffff;margin:0;font-size:24px;\">Welcome to OK Test App 🎉</h1>     </div>     <div style=\"padding:28px;color:#333333;font-size:15px;line-height:1.6;\">       <p style=\"margin-top:0;\">Hi <b>{{ $json.name }}</b>,</p>       <p>Thanks for signing up! We're really happy to have you with us.</p>       <p>Our team will get in touch with you soon. Until then, feel free to reply to this email if you have any questions.</p>       <div style=\"text-align:center;margin:28px 0;\">         <a href=\"https://example.com\" style=\"background:#4f46e5;color:#ffffff;text-decoration:none;padding:12px 26px;border-radius:8px;font-weight:bold;display:inline-block;\">Visit Our Website</a>       </div>       <p style=\"margin-bottom:0;\">Cheers,<br>The OK Test App Team</p>     </div>     <div style=\"background:#f9fafb;padding:16px;text-align:center;font-size:12px;color:#888888;\">       You received this email because you signed up on our form.     </div>   </div> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1376,
+        -144
+      ],
+      "id": "d426db9b-b043-4a5d-a18a-8cc6781f81ac",
+      "name": "Send a message2",
+      "webhookId": "7dfa7b82-0d74-41b8-b8a0-958e2e081ea8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cZmmiEnKmm0jMXMD",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OErhRbsYr87AHjHcfBbmQIFUguwc3XXLX3eHyhehCX0",
+          "mode": "list",
+          "cachedResultName": "leading generation test",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OErhRbsYr87AHjHcfBbmQIFUguwc3XXLX3eHyhehCX0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OErhRbsYr87AHjHcfBbmQIFUguwc3XXLX3eHyhehCX0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $('If').item.json.name }}",
+            "email": "={{ $('If').item.json.email }}",
+            "message": "={{ $json.message }}",
+            "priority": "Invalid"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        592,
+        0
+      ],
+      "id": "5a069c75-41b9-4d41-9151-3b9c3861bd55",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "COTHaK8Kg2pb6qyf",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.3,
+      "position": [
+        1600,
+        -144
+      ],
+      "id": "05ed9db8-4c1e-4c89-ac15-0647c4fd7371",
+      "name": "Wait",
+      "webhookId": "2868f6bd-195a-4265-80c5-ed26a4decec8"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Append row in sheet1').item.json.email }}",
+        "subject": "Just checking in",
+        "message": "=<div style=\"font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;border-radius:10px;background:#f4f6fb;\">\n  <p>Hi <b>{{ $('Append row in sheet1').item.json.name }}</b>,</p>\n  <p>Just checking in! Did you get a chance to think about your project?</p>\n  <p>If you have any questions, simply reply to this email. Happy to help.</p>\n  <p>Cheers,<br>OK Test App Team</p>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1744,
+        -64
+      ],
+      "id": "5ed8315c-c8d2-403e-b8f9-71df6c8e5bc2",
+      "name": "Send a message3",
+      "webhookId": "6e8105fa-f685-4f64-a4b1-8c101574393f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cZmmiEnKmm0jMXMD",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "source": "googleSheets",
+        "documentId": {
+          "__rl": true,
+          "value": "1aZ9NAXF1icTYGLyx9umkhNeokA5U0GMCIRE8XmcB-Jo",
+          "mode": "list",
+          "cachedResultName": "Lead Classifier Eval Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aZ9NAXF1icTYGLyx9umkhNeokA5U0GMCIRE8XmcB-Jo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1432587700,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aZ9NAXF1icTYGLyx9umkhNeokA5U0GMCIRE8XmcB-Jo/edit#gid=1432587700"
+        },
+        "filtersUI": {
+          "values": []
+        }
+      },
+      "type": "n8n-nodes-base.evaluationTrigger",
+      "typeVersion": 4.7,
+      "position": [
+        304,
+        -608
+      ],
+      "id": "ffc44b98-84ba-42d5-af14-754bdfe07c37",
+      "name": "When fetching a dataset row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "COTHaK8Kg2pb6qyf",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "checkIfEvaluating"
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        912,
+        -432
+      ],
+      "id": "280beea0-b657-431d-a6c3-47128382e1c7",
+      "name": "Evaluation"
+    },
+    {
+      "parameters": {
+        "source": "googleSheets",
+        "documentId": {
+          "__rl": true,
+          "value": "1aZ9NAXF1icTYGLyx9umkhNeokA5U0GMCIRE8XmcB-Jo",
+          "mode": "list",
+          "cachedResultName": "Lead Classifier Eval Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aZ9NAXF1icTYGLyx9umkhNeokA5U0GMCIRE8XmcB-Jo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1432587700,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aZ9NAXF1icTYGLyx9umkhNeokA5U0GMCIRE8XmcB-Jo/edit#gid=1432587700"
+        },
+        "outputs": {
+          "values": [
+            {
+              "outputName": "actual",
+              "outputValue": "hot"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        1120,
+        -640
+      ],
+      "id": "fb3c7914-aeb1-44fb-8ae5-ea5eb229a65f",
+      "name": "Evaluation1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "COTHaK8Kg2pb6qyf",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "checkIfEvaluating"
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        912,
+        -240
+      ],
+      "id": "583af9e1-45e9-4eaf-8f74-26a3d93a73b1",
+      "name": "Evaluation2"
+    },
+    {
+      "parameters": {
+        "source": "googleSheets",
+        "documentId": {
+          "__rl": true,
+          "value": "1aZ9NAXF1icTYGLyx9umkhNeokA5U0GMCIRE8XmcB-Jo",
+          "mode": "list",
+          "cachedResultName": "Lead Classifier Eval Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aZ9NAXF1icTYGLyx9umkhNeokA5U0GMCIRE8XmcB-Jo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1432587700,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aZ9NAXF1icTYGLyx9umkhNeokA5U0GMCIRE8XmcB-Jo/edit#gid=1432587700"
+        },
+        "outputs": {
+          "values": [
+            {
+              "outputName": "actual",
+              "outputValue": "cold"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        1392,
+        -496
+      ],
+      "id": "7f7ccacf-19fc-46de-a1ad-fbc6cec39d6c",
+      "name": "Evaluation3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "COTHaK8Kg2pb6qyf",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "setMetrics",
+        "metric": "categorization",
+        "expectedAnswer": "={{ $('When fetching a dataset row').item.json.expected }}",
+        "actualAnswer": "hot",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        1360,
+        -688
+      ],
+      "id": "16c48766-58dc-4fde-bdc1-fdf3a7218a1f",
+      "name": "Evaluation4"
+    },
+    {
+      "parameters": {
+        "operation": "setMetrics",
+        "metric": "categorization",
+        "expectedAnswer": "={{ $('When fetching a dataset row').item.json.expected }}",
+        "actualAnswer": "cold",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        1696,
+        -496
+      ],
+      "id": "eb59dabd-74c8-4420-8f9e-e92e9bf22f93",
+      "name": "Evaluation5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Evaluation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Evaluation2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet2": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When fetching a dataset row": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluation": {
+      "main": [
+        [
+          {
+            "node": "Evaluation1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluation2": {
+      "main": [
+        [
+          {
+            "node": "Evaluation3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluation1": {
+      "main": [
+        [
+          {
+            "node": "Evaluation4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluation3": {
+      "main": [
+        [
+          {
+            "node": "Evaluation5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5fafff25-f060-474e-92f8-fa144e1df544",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7563dda4c85a0276e1ae3bffd50d349611576d42ffd999756c771e31d46d42ea"
+  },
+  "nodeGroups": [],
+  "id": "JXAKfBtC7R0AcBJ3",
+  "tags": []
+}
